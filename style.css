@@ -1,0 +1,161 @@
+body {
+  font-family: Arial, sans-serif;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  line-height: 1.6;
+  background: #f5f5f5;
+}
+
+.tab {
+  margin-bottom: 20px;
+  background: white;
+  padding: 10px;
+  border-radius: 5px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.tab button {
+  padding: 10px 20px;
+  margin-right: 5px;
+  border: 1px solid #ddd;
+  background: rgb(110, 183, 255);
+  cursor: pointer;
+  transition: all 0.3s;
+  border-radius: 3px;
+}
+
+.tab button.active {
+  background: #007bff;
+  color: white;
+  border-color: #007bff;
+}
+
+.tabcontent {
+  display: none;
+  margin: 20px 0;
+}
+
+.tabcontent.active {
+  display: block;
+}
+
+.demo {
+  border: 1px solid #ddd;
+  padding: 15px;
+  margin: 15px 0;
+  border-radius: 5px;
+  background: white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.vulnerable {
+  border-left: 4px solid #dc3545;
+}
+
+.protected {
+  border-left: 4px solid #28a745;
+}
+
+.chat-container {
+  border: 1px solid #ccc;
+  height: 150px;
+  overflow-y: scroll;
+  margin: 10px 0;
+  padding: 10px;
+  background: white;
+  border-radius: 3px;
+}
+
+.message {
+  margin: 5px 0;
+  padding: 5px;
+  border-bottom: 1px solid #eee;
+}
+
+.hint {
+  font-size: 0.9em;
+  color: #666;
+  margin: 10px 0;
+  padding: 10px;
+  background: #fff3cd;
+  border: 1px solid #ffeaa7;
+  border-radius: 3px;
+}
+
+code {
+  background: #f5f5f5;
+  padding: 2px 5px;
+  border-radius: 3px;
+  font-family: monospace;
+  border: 1px solid #ddd;
+}
+
+input[type='text'] {
+  padding: 8px;
+  margin-right: 10px;
+  width: 200px;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+}
+
+button {
+  padding: 8px 15px;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  margin: 2px;
+}
+
+button:hover {
+  background: #0056b3;
+}
+
+.csp-test {
+  margin: 15px 0;
+}
+
+.csp-test button {
+  margin: 5px;
+  background: #6c757d;
+}
+
+.csp-test button:hover {
+  background: #545b62;
+}
+
+.csp-result {
+  margin: 15px 0;
+  padding: 15px;
+  background: #f8f9fa;
+  border: 1px solid #dee2e6;
+  border-radius: 5px;
+}
+
+.test-output {
+  padding: 10px;
+  background: #e9ecef;
+  border-radius: 3px;
+  margin-top: 10px;
+  font-family: monospace;
+}
+
+.csp-examples {
+  margin-top: 20px;
+}
+
+.csp-examples pre {
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 5px;
+  border: 1px solid #dee2e6;
+  overflow-x: auto;
+}
+
+.csp-examples code {
+  background: none;
+  border: none;
+  padding: 0;
+}

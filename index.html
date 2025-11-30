@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Безопасность: XSS, CSRF</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h1>Демо: XSS и CSRF</h1>
+
+    <div class="tab">
+      <button class="tablinks active" data-tab="XSS">XSS</button>
+      <button class="tablinks" data-tab="CSRF">CSRF</button>
+    </div>
+
+    <div id="XSS" class="tabcontent active">
+      <h2>XSS - Межсайтовый скриптинг</h2>
+
+      <p class="hint">
+        Попробуйте ввести в чаты:
+        <code>&lt;img src="x" onerror="alert('XSS!')"&gt;</code> или
+        <code>&lt;div onclick="alert('XSS!')"&gt;кликни&lt;/div&gt;</code>
+      </p>
+
+      <div class="demo vulnerable">
+        <h3>Уязвимый чат</h3>
+        <div id="chat-messages" class="chat-container"></div>
+        <input type="text" id="message-input" placeholder="Сообщение" />
+        <button id="send-message">Отправить</button>
+      </div>
+
+      <div class="demo protected">
+        <h3>Защищенный чат</h3>
+        <div id="safe-chat-messages" class="chat-container"></div>
+        <input type="text" id="safe-message-input" placeholder="Сообщение" />
+        <button id="send-safe-message">Отправить</button>
+      </div>
+    </div>
+
+    <div id="CSRF" class="tabcontent">
+      <h2>CSRF - Межсайтовая подделка запроса</h2>
+
+      <div class="demo vulnerable">
+        <h3>Уязвимая форма перевода (без CSRF защиты)</h3>
+        <p>Баланс: <span id="balance">1000</span> руб.</p>
+        <form id="transfer-form">
+          <input type="text" id="amount" placeholder="Сумма" required />
+          <input type="text" id="recipient" placeholder="Получатель" required />
+          <button type="submit">Перевести</button>
+        </form>
+        <button id="csrf-attack">CSRF Атака</button>
+      </div>
+
+      <div class="demo protected">
+        <h3>Защищенная форма перевода (с CSRF токеном)</h3>
+        <p>Баланс: <span id="secure-balance">1000</span> руб.</p>
+        <form id="secure-transfer-form">
+          <input type="text" id="secure-amount" placeholder="Сумма" required />
+          <input
+            type="text"
+            id="secure-recipient"
+            placeholder="Получатель"
+            required
+          />
+          <input type="hidden" id="csrf-token" value="abc123xyz" />
+          <button type="submit">Перевести</button>
+        </form>
+        <button id="secure-csrf-attack">CSRF Атака на защищенную форму</button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
